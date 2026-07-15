@@ -1,0 +1,44 @@
+COMPUTED VALUES:
+appName: django
+configMap:
+  celeryBrokerUrl: redis://redis:6379/0
+  dbHost: postgres
+  dbName: multivendor_db
+  dbPort: "5432"
+  dbUser: postgres
+  debug: "True"
+  defaultFromEmail: noreply@example.com
+  djangoSettingsModule: mysite.settings.settings
+  emailHost: smtp.gmail.com
+  emailPort: "587"
+  emailUseTls: "True"
+  failureUrl: https://yourdomain.com/failure
+  gdalData: /usr/share/gdal
+  name: django-config
+  redisHost: redis
+  redisPort: "6379"
+  successUrl: https://yourdomain.com/success
+image:
+  pullPolicy: Always
+  repository: manish9817680/multivendor
+  tag: latest
+replicaCount: 1
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+secret:
+  dbPassword: strongpassword
+  emailHostPassword: hfqo pwfw qzhg xlwo
+  emailHostUser: mahasethmanish63@gmail.com
+  googleApiKey: AIzaSyA4gqml-6SzqWfo6YK164sEQ99J5_eMC14
+  name: django-secret
+  secretKey: django-insecure-7+p9olo_@!y*q7^j+#g2nptk&#ot=$$te5)^aw9s0^34^g_t*3g
+service:
+  name: django-web
+  port: 8000
+  targetPort: 8000
+  type: ClusterIP

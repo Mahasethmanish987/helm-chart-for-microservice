@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configMap.name }}
+data:
+  DEBUG: {{ .Values.configMap.debug | quote }}
+  DB_NAME: {{ .Values.configMap.dbName | quote }}
+  DB_USER: {{ .Values.configMap.dbUser | quote }}
+  DB_HOST: {{ .Values.configMap.dbHost | quote }}
+  DB_PORT: {{ .Values.configMap.dbPort | quote }}
+
+  REDIS_HOST: {{ .Values.configMap.redisHost | quote }}
+  REDIS_PORT: {{ .Values.configMap.redisPort | quote }}
+  CELERY_BROKER_URL: {{ .Values.configMap.celeryBrokerUrl | quote }}
+
+  GDAL_DATA: {{ .Values.configMap.gdalData | quote }}
+
+  EMAIL_HOST: {{ .Values.configMap.emailHost | quote }}
+  EMAIL_PORT: {{ .Values.configMap.emailPort | quote }}
+  EMAIL_USE_TLS: {{ .Values.configMap.emailUseTls | quote }}
+  DEFAULT_FROM_EMAIL: {{ .Values.configMap.defaultFromEmail | quote }}
+
+  SUCCESS_URL: {{ .Values.configMap.successUrl | quote }}
+  FAILURE_URL: {{ .Values.configMap.failureUrl | quote }}
+
+  DJANGO_SETTINGS_MODULE: {{ .Values.configMap.djangoSettingsModule | quote }}

@@ -1,0 +1,15 @@
+apiVersion: apisix.apache.org/v2
+kind: ApisixRoute
+metadata:
+  name: django-route
+  namespace: default
+spec:
+  ingressClassName: apisix  
+  http:
+  - name: django
+    match:
+      paths:
+        - /*
+    backends:
+      - serviceName: django-web
+        servicePort: 8000

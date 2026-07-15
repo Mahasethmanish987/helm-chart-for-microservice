@@ -1,0 +1,12 @@
+etcd:
+  persistence:
+    enabled: true
+    storageClass: gp3
+    size: 10Gi
+
+apisix:
+  extraConfig:
+    discovery:
+      kubernetes:
+        service:
+          schema: https    

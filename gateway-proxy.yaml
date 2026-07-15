@@ -1,0 +1,11 @@
+apiVersion: apisix.apache.org/v1alpha1
+kind: GatewayProxy
+metadata:
+  name: apisix-gateway-proxy
+  namespace: apisix
+spec:
+  provider:
+    type: ControlPlane
+    controlPlane:
+      auth:
+        # THIS must match your CRD exactly

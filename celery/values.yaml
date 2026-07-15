@@ -1,0 +1,23 @@
+appName: celery-worker
+
+replicaCount: 2
+
+image:
+  repository: manish9817680/multivendor
+  tag: "latest"
+  pullPolicy: Always
+
+configMap:
+  name: django-config
+
+secret:
+  name: django-secret
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+  limits:
+    cpu: 500m
+    memory: 512Mi
